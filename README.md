@@ -1,4 +1,4 @@
-# Contact Book
+# Gather — Contact Book
 
-## Objective
-Use what you have learned about React, React Router, and Firestore to create a contact book web application, which allows a user to see and search through all contacts, add new contacts, and edit and delete existing contacts.
+A React contact book built from the MTM6404 Vite starter. React Router controls every view inside a single HTML page. The cloud version reads and writes a single Firestore collection named `contacts`.
+

@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Shared classroom demonstration book, protected by anonymous Firebase Auth.
+    // Anyone running the app can sign in anonymously and access these samples.
+    // Use an owner-based policy before storing real personal information.
+    match /contacts/{contactId} {
+      function signedIn() { return request.auth != null; }
+      function validContact() {
+        let c = request.resource.data;
+        return c.keys().hasAll(['firstName', 'lastName', 'email'])
+          && c.firstName is string && c.firstName.size() > 0 && c.firstName.size() <= 200
+          && c.lastName is string && c.lastName.size() > 0 && c.lastName.size() <= 200
+          && c.email is string && c.email.size() <= 254
+          && c.email.matches('^[^ ]+@[^ ]+[.][^ ]+$');
+      }
+      allow read, delete: if signedIn();
+      allow create, update: if signedIn() && validContact();
+    }
+  }
+}
